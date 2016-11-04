@@ -33,9 +33,9 @@ digits := digit +
 
 Suppose now we want to model a grammar for a list construct consisting of an arbitrary number of `number`s bracketed by `(` and `)`:
 ```
-list         := '(' numbers ')'
-numbers      := number numbers |
-number       := /* See above */
+list    := '(' numbers ')'
+numbers := number numbers |
+number  := /* See above */
 ```
 This can be abbreviated as
 ```
@@ -47,3 +47,13 @@ So, like with regular expressions, we have that
 * `rule_entry *` - `rule_entry` is optional but can be repeated; zero or more expansions of `rule_entry` can occur.
 
 Note that when parsing a grammar, the `grammar_t` object created will have synthetic rules and entries for these modifiers. They are not part of the grammar proper.
+
+## Repeated elements with separators
+
+A common grammar modeling task is modeling repeated elements with separator tokens. If we consider the list example above, but want to have the numbers be separated by commas, the original (not abbreviated) grammar becomes something like:
+```
+list         := '(' numbers ')'
+numbers      := number more_numbers |
+more_numbers := ',' 
+number       := /* See above */
+```
