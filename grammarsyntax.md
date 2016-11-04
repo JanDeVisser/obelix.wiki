@@ -26,7 +26,7 @@ sign   := '+' | '-'
 ```
 This will insert a synthetic rule like the `optional_sign` rule above.
 
-Similarly, the repeated digits (`digits`, `more_digits`, `digit`) construction can be abbreviated as follows:
+Similarly, the repeated digits (`digits`, `more_digits`, `digit`) construct can be abbreviated as follows:
 ```
 digits := digit +
 ```
@@ -54,6 +54,19 @@ A common grammar modeling task is modeling repeated elements with separator toke
 ```
 list         := '(' numbers ')'
 numbers      := number more_numbers |
-more_numbers := ',' 
+more_numbers := ',' number more_numbers |
 number       := /* See above */
+```
+
+The abbreviation for this is
+
+```
+list := '(' number *,',' ')'
+```
+This works for both `+` and `*`, i.e. if the modifier is followed by a comma, the token following the comma is considered the separator between two occurences of the `rule entry` to which the modifier is applied.
+
+Note that the separator token must be an explicit token, and not a reference to a rule, i.e. the following does *not* work:
+```
+list  := '(' number *,comma ')'
+comma := ','
 ```
