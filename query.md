@@ -21,8 +21,8 @@ Many queries in real life are parameterized, and parameterization is often recom
 
 ##### Parameters
 
-* data_t *data - Connector atom to be queried
-* data_t *query - Query atom
+* `data_t *data` - Connector atom to be queried
+* `data_t *query` - Query atom
 
 ##### Returns
 
@@ -34,9 +34,9 @@ Allows for a parameterized atom to be initialized using run-time values. An exam
 
 ##### Parameters
 
-* data_t *data - Atom to interpolate the parameters into.
-* array_t *parameters - Array of positional parameters to be interpolated.
-* dict_t *kwparams - Name/value pairs of named parameters to be interpolated.
+* `data_t *data` - Atom to interpolate the parameters into.
+* `array_t *parameters` - Array of positional parameters to be interpolated.
+* `dict_t *kwparams` - Name/value pairs of named parameters to be interpolated.
 
 ##### Returns
 
@@ -48,8 +48,8 @@ The `query` method is bound to atoms of any type, and will combine the invokatio
 
 ##### Positional parameters
 
-1. data_t *query - The query to pass to `FunctionQuery`.
-2. data_t *parameters - Positional parameters passed into the iterator's `FunctionQuery`.
+1. `data_t *query` - The query to pass to `FunctionQuery`.
+2. `data_t *parameters` - Positional parameters passed into the iterator's `FunctionQuery`.
 3. ...
 
 ##### Keyword parameters

@@ -15,7 +15,9 @@ The `type` field holds an integer indicating the type of the atom. It references
 The key part of the type description is the `vtable` which holds function pointers to the various functions implementing the type. Every function in the vtable has an integer function id.
 
 [[Life cycle functions|lifecycle]]
+
 [[Context management|ctxmgmt]]
+
 [[Queries|query]]
 
 Function ID          |Signature
@@ -46,7 +48,6 @@ FunctionIncr         |
 FunctionVisit        |
 FunctionReduce       |
 FunctionIs           |
-FunctionQuery        |
 FunctionPush         |
 FunctionPop          |
 FunctionConstructor  |

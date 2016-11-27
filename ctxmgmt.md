@@ -12,7 +12,7 @@ Sets up the context managed by a context manager.
 
 ##### Parameters
 
-* data_t *data - The atom acting as context manager.
+* `data_t *data` - The atom acting as context manager.
 
 ##### Returns
 
@@ -24,8 +24,8 @@ Cleans up the context block managed by a context manager.
 
 ##### Parameters
 
-* data_t *data - The atom acting as context manager.
-* data_t *error - Indicates how the context block terminated. If the block terminated normally, this value is equal to `data_false`, the boolean false atom. Otherwise an `Exception` atom describing the error condition is passed.
+* `data_t *data` - The atom acting as context manager.
+* `data_t *error` - Indicates how the context block terminated. If the block terminated normally, this value is equal to `data_false`, the boolean false atom. Otherwise an `Exception` atom describing the error condition is passed.
 
 ##### Returns
 
