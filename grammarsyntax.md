@@ -70,3 +70,21 @@ Note that the separator token must be an explicit token, and not a reference to 
 list  := '(' number *,comma ')'
 comma := ','
 ```
+
+## Technical detail
+
+```
+foo          := abc +,$sep        =>
+
+foo          := abc+($sep)        ;
+abc+($sep)   := abc ($sep)abc     ;
+($sep)abc    := '.' abc+($sep) |  ;
+
+
+foo          := abc *,$sep        =>
+
+foo          := abc*($sep)        ;
+abc*($sep)   := abc+($sep)     |  ;
+abc+($sep)   := abc ($sep)abc     ;
+($sep)abc    := '.' abc+($sep) |  ;
+```
