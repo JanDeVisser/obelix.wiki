@@ -29,4 +29,5 @@ Cleans up the context block managed by a context manager.
 
 ##### Returns
 
-Any atom, but an atom of type `Exception` indicates an error.
+* If `error` was `data_false()`: Any atom, but an atom of type `Exception` indicates an error.
+* Else: Returning a non-`Exception` results in the error status being cleared, i.e. the error passed in is considered to be handled.
