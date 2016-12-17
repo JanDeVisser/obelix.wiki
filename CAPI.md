@@ -1,2 +1,2 @@
-[[array_t]]
-[[list_t]]
+* [[array_t]] 
+* [[list_t]]
