@@ -1,3 +1,5 @@
+## Constructor functions
+
 ### `array_t * array_create(int capacity)`
 
 Creates a new `array_t` with initial capacity `capacity`. Once the array's
@@ -47,26 +49,35 @@ function set (meaning that the original array retains ownership), and the
 element pointers copied from <i>array</i> according to the index specification.
 If `from` is beyond the end of the array, or if no elements would be copied, `NULL` is returned.
 
+### `void array_free(array_t *)`
+
+## Array manipulation functions
+
 ### `array_t * array_set_type(array_t *, const type_t *)`
 ### `array_t * array_set_free(array_t *, free_t)`
 ### `array_t * array_set_cmp(array_t *, cmp_t)`
 ### `array_t * array_set_hash(array_t *, hash_t)`
 ### `array_t * array_set_tostring(array_t *, tostring_t)`
-### `void array_free(array_t *)`
 ### `array_t * array_clear(array_t *)`
+### `int array_set(array_t *, int, void *)`
+### `void * array_pop(array_t *)`
+### `array_t * array_add_all(array_t *, array_t *)`
+
+## Array 
+
+### `void * array_get(const array_t *, int)`
 ### `unsigned int array_hash(const array_t *)`
 ### `int array_capacity(const array_t *)`
-### `int array_set(array_t *, int, void *)`
-### `void * array_get(const array_t *, int)`
-### `void * array_pop(array_t *)`
+### `struct _str * array_tostr(const array_t *)`
+### `char * array_tostring(array_t *)`
+### `array_size(a)`
+
+# Array iteration functions
+
 ### `void * array_reduce(array_t *, reduce_t, void *)`
 ### `void * array_reduce_chars(array_t *, reduce_t, void *)`
 ### `void * array_reduce_str(array_t *, reduce_t, void *)`
 ### `array_t * array_visit(array_t *, visit_t)`
-### `array_t * array_add_all(array_t *, array_t *)`
-### `struct _str * array_tostr(const array_t *)`
-### `char * array_tostring(array_t *)`
-### `void array_debug(array_t *, const char *)`
 ### `array_t * array_start(array_t *)`
 ### `array_t * array_end(array_t *)`
 ### `void * array_current(array_t *)`
@@ -74,7 +85,9 @@ If `from` is beyond the end of the array, or if no elements would be copied, `NU
 ### `int array_has_prev(array_t *)`
 ### `void * array_next(array_t *)`
 ### `void * array_prev(array_t *)`
-### `array_size(a)`
+
+## Helper defines
+
 ### `array_set_int(a, i, v)`
 ### `array_get_int(a, i)`
 ### `array_push(a, d)`
