@@ -9,4 +9,11 @@
 * CMake check for readline. What to do if readline is not there?
 * Fix up Windows MingW port
 * Build on MSVC
+* In interactive mode, act like python:
+```
+ > 3+4
+7
+ >
+```
+(Right now you have to used `print` to see the result of an expression)
 
