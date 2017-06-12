@@ -33,7 +33,7 @@ end
 
 persistent Y
   prop string ky key verbose "key"
-  prop reference rx references X
+  prop X rx
 end
 
 x = ...
