@@ -1,20 +1,31 @@
 ### Defines
 
-`TRUE=1`
+#### Boolean values
+
+`TRUE=1`  
 `FALSE=0`
 
-Boolean values
+#### Typed memory allocation
 
-#### Typed memory allocation:
+`NEW(t)`
+
+Create a new object of type `t`. Example:  
+```
+  frob_t *t = NEW(frob_t);
+```
 
 `NEWARR(n, t)`
 
-Create an array of `n` objects of type `t`. Example:
+Create an array of `n` objects of type `t`. Example:  
 ```
-int *i = NEWARR(4, int)
+frob_t *i = NEWARR(4, frob_t);
 ```
 
-#define NEWDYNARR(t, n, s)   ( (t *) _new( sizeof(t) + (n) * sizeof(s)))
+`NEWDYNARR(t, n, s)`
+
+Create a new object of type `t` which has a trailing dynamic array of type `s`:
+
+   ( (t *) _new( sizeof(t) + (n) * sizeof(s)))
 
 typedef struct _code_label {
   int   code;
